@@ -1,0 +1,142 @@
+:root {
+  --primary-color: rgb(0, 143, 143);
+  --hover-color: rgb(0, 123, 123);
+  --bg-color: rgb(234, 253, 255);
+  --shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  --text-color: rgb(79, 79, 79);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: rgb(206, 253, 255);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+}
+
+#active,
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  background-color: var(--bg-color);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+#active {
+  display: flex;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: flex;
+}
+
+#active h2,
+.screen h2 {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+#active p,
+.screen p {
+  font-size: 1rem;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}
+
+#start-quiz,
+#reset-quiz {
+  width: 120px;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#start-quiz:hover,
+#reset-quiz:hover {
+  background-color: var(--hover-color);
+}
+
+#q-info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  margin: 1rem 0;
+}
+
+.option-btn {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.option-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.option-btn.correct {
+  background-color: #d4edda;
+  border-color: #28a745;
+}
+
+.option-btn.incorrect {
+  background-color: #f8d7da;
+  border-color: #dc3545;
+}
+
+.option-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+  #active,
+  .screen {
+    padding: 1rem;
+  }
+  #active h2,
+  .screen h2 {
+    font-size: 1.5rem;
+  }
+  .option-btn {
+    font-size: 0.9rem;
+  }
+}
